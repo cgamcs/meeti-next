@@ -1,4 +1,4 @@
-import { notificationService } from "@/src/features/notification/services/NotificationService"
+import { notificationService } from "@/src/features/notifications/services/NotificationService"
 import { requireAuth } from "@/src/lib/auth-server"
 
 export async function GET() {

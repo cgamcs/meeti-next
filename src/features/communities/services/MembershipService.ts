@@ -1,5 +1,5 @@
 import { User } from "../../auth/types";
-import { INotificationRepository, notificationRepository } from "../../notification/services/NotificationRepository";
+import { INotificationRepository, notificationRepository } from "../../notifications/services/NotificationRepository";
 import { CommunityPolicy } from "../policies/CommunityPolicy";
 import { MembershipPolicy } from "../policies/MembershipPolicy";
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";

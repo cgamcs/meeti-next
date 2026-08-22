@@ -1,4 +1,5 @@
-import { notificationService } from "@/src/features/notification/services/NotificationService"
+import NotificationList from "@/src/features/notifications/components/NotificationList"
+import { notificationService } from "@/src/features/notifications/services/NotificationService"
 import { requireAuth } from "@/src/lib/auth-server"
 import Heading from "@/src/shared/components/typography/Heading"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
@@ -14,12 +15,13 @@ export const metadata : Metadata = {
 export default async function NotificationsPage() {
   const { session } = await requireAuth()
   if (!session) redirect('/auth/login')
-
   const notifications = await notificationService.getUserNotifications(session.user.id)
 
   return (
-    <Heading>{title}</Heading>
+    <>
+      <Heading>{title}</Heading>
 
-    
+      <NotificationList notifications={notifications}/>
+    </>
   )
 }
