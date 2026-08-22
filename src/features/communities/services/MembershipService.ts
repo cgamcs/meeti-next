@@ -1,4 +1,5 @@
 import { User } from "../../auth/types";
+import { INotificationRepository, notificationRepository } from "../../notification/services/NotificationRepository";
 import { CommunityPolicy } from "../policies/CommunityPolicy";
 import { MembershipPolicy } from "../policies/MembershipPolicy";
 import { communityRepository, ICommunityRepository } from "./CommunityRepository";
@@ -7,7 +8,8 @@ import { IMembershipRepository, membershipRepository } from "./MembershipReposit
 class MembershipService {
   constructor(
     private membershipRepository: IMembershipRepository,
-    private communityRepository: ICommunityRepository
+    private communityRepository: ICommunityRepository,
+    private notificationRepository: INotificationRepository
   ){}
 
   async toggleMembership(communityId: string, user: User) {
@@ -20,6 +22,14 @@ class MembershipService {
     // Si puede unirse, unirse
     if(MembershipPolicy.canJoin(user, community, isMember)) {
       await this.membershipRepository.addMember(communityId, user.id)
+
+      // Crear notificación
+      const notification = await this.notificationRepository.create({
+        userId: community.createdBy,
+        actorName: user.name,
+        message: 'Se unió a tu comunidad',
+        target: community.name
+      })
 
       return {
         success: true,
@@ -72,4 +82,4 @@ class MembershipService {
   }
 }
 
-export const membershipService = new MembershipService(membershipRepository, communityRepository)
+export const membershipService = new MembershipService(membershipRepository, communityRepository, notificationRepository)
