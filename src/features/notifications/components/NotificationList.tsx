@@ -1,3 +1,4 @@
+import { formatCreatedDate } from "@/src/shared/utils/date"
 import { SelectNotification } from "../types/notification.types"
 
 type Props = {
@@ -16,7 +17,7 @@ export default function NotificationList({notifications}: Props) {
               <span className="font-bold">{notification.target}</span>
             </p>
             <p className="text-sm text-gray-500">
-              {notification.createdAt.toDateString()}
+              {formatCreatedDate(notification.createdAt)}
             </p>
           </div>
         ))
