@@ -1,4 +1,6 @@
+import { notificationService } from "@/src/features/notification/services/NotificationService"
 import { requireAuth } from "@/src/lib/auth-server"
+import Heading from "@/src/shared/components/typography/Heading"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import { redirect } from "next/navigation"
@@ -13,7 +15,11 @@ export default async function NotificationsPage() {
   const { session } = await requireAuth()
   if (!session) redirect('/auth/login')
 
+  const notifications = await notificationService.getUserNotifications(session.user.id)
+
   return (
-    <div>NotificationsPage</div>
+    <Heading>{title}</Heading>
+
+    
   )
 }

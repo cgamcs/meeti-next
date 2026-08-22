@@ -6,6 +6,7 @@ import { and, count, eq } from "drizzle-orm"
 export interface INotificationRepository {
   create(data: InsertNotification) : Promise<SelectNotification>
   getUnreadCount(userId: string) : Promise<number>
+  findByUserId(userId: string) : Promise<SelectNotification[]>
 }
 
 class NotificationRepository implements INotificationRepository {
@@ -24,6 +25,20 @@ class NotificationRepository implements INotificationRepository {
                             )
                           )
     return result[0].count
+  }
+
+  async findByUserId(userId: string): Promise<SelectNotification[]> {
+    const result = await db.query.notifications.findMany({
+      where: {
+        AND: [
+          {userId: {eq: userId}},
+          {read: {eq: false}}
+        ]
+      },
+      limit: 10,
+      orderBy: { createdAt: 'desc' }
+    })
+    return result
   }
 }
 

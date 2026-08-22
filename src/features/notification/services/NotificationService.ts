@@ -1,3 +1,4 @@
+import { SelectNotification } from "../types/notification.types";
 import { INotificationRepository, notificationRepository } from "./NotificationRepository";
 
 class NotificationService {
@@ -7,6 +8,10 @@ class NotificationService {
 
   async getUnreadCount(userId: string) : Promise<number> {
     return await this.notificationRepository.getUnreadCount(userId)
+  }
+
+  async getUserNotifications(userId: string) : Promise<SelectNotification[]> {
+    return await this.notificationRepository.findByUserId(userId)
   }
 }
 
