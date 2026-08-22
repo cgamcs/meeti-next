@@ -52,9 +52,11 @@ class MembershipService {
     const enriched = await Promise.all(joined.map(async ({community}) => {
       const isMember = true
       const isAdmin = CommunityPolicy.isAdmin(user, community)
+      const memberCount = await this.membershipRepository.getMemberCount(community.id)
       
       return {
         data: community,
+        memberCount,
         context: {isMember, isAdmin},
         permissions: {
           canEdit: CommunityPolicy.canEdit(user, community),

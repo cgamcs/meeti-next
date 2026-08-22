@@ -28,10 +28,12 @@ class CommunityService {
     const enriched = await Promise.all(communities.map(async (community) => {
       const isMember = true
       const isAdmin = CommunityPolicy.isAdmin(user, community)
+      const memberCount = await this.membershipRepository.getMemberCount(community.id)
       
       return {
         data: community,
         context: {isMember, isAdmin},
+        memberCount,
         permissions: {
           canEdit: CommunityPolicy.canEdit(user, community),
           canDelete: CommunityPolicy.canDelete(user, community),
@@ -53,10 +55,12 @@ class CommunityService {
 
   async getCommunityDetails(communityId: string, user?: User) {
     const community = await this.getCommunity(communityId)
+    const memberCount = await this.membershipRepository.getMemberCount(community.id)
 
     if(!user) {
       return {
         data: community,
+        memberCount,
         context: null,
         permissions: null
       }
@@ -68,6 +72,7 @@ class CommunityService {
     return {
       data: community,
       context: {isMember, isAdmin},
+      memberCount,
       permissions: {
         canEdit: CommunityPolicy.canEdit(user, community),
         canDelete: CommunityPolicy.canDelete(user, community),
