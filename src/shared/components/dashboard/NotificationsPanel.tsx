@@ -1,7 +1,10 @@
 import { BellIcon } from '@heroicons/react/24/outline'
+import { Suspense, use } from 'react'
+
+const notificationsPromise = fetch('/api/user/notifications').then(res => res.json())
 
 function NotificationCount() {
-  const totalNotifications = 0
+  const totalNotifications = use(notificationsPromise)
   
   return (
     <a
@@ -20,6 +23,8 @@ function NotificationCount() {
 
 export default function NotificationsPanel() {
   return (
+    <Suspense fallback="Cargando">
       <NotificationCount />
+    </Suspense>
   )
 }

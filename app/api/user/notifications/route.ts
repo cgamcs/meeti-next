@@ -7,5 +7,8 @@ export async function GET() {
   
   const notifications = await notificationService.getUnreadCount(session.user.id)
 
-  return new Response(JSON.stringify(notifications))
+  return new Response(JSON.stringify(notifications), {
+    status: 200,
+    headers: { 'Content-type': 'application/json'}
+  })
 }
