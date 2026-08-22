@@ -16,6 +16,7 @@ export default async function NotificationsPage() {
   const { session } = await requireAuth()
   if (!session) redirect('/auth/login')
   const notifications = await notificationService.getUserNotifications(session.user.id)
+  await notificationService.clearNotifications(session.user.id)
 
   return (
     <>
