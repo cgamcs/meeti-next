@@ -1,10 +1,21 @@
-import { SelectNotification } from "../types/notification.types";
+import { InsertNotification, SelectNotification } from "../types/notification.types";
 import { INotificationRepository, notificationRepository } from "./NotificationRepository";
 
-class NotificationService {
+export interface INotificationService {
+  createAndNotify(data: InsertNotification) : Promise<void>
+  getUnreadCount(userId: string) : Promise<number>
+  getUserNotifications(userId: string) : Promise<SelectNotification[]>
+  clearNotifications(userId: string) : Promise<void>
+}
+
+class NotificationService implements INotificationService {
   constructor(
     private notificationRepository : INotificationRepository,
   ){}
+
+  async createAndNotify(data: InsertNotification) : Promise<void> {
+    const notification = await this.notificationRepository.create(data)
+  }
 
   async getUnreadCount(userId: string) : Promise<number> {
     return await this.notificationRepository.getUnreadCount(userId)
