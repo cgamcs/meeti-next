@@ -24,7 +24,7 @@ class MembershipService {
       await this.membershipRepository.addMember(communityId, user.id)
 
       // Crear notificación
-      const notification = await this.notificationService.createAndNotify({
+      await this.notificationService.createAndNotify({
         userId: community.createdBy,
         actorName: user.name,
         message: 'Se unió a tu comunidad',

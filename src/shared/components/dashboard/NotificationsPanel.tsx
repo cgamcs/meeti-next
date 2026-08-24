@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { Suspense, use, useEffect, useState } from 'react'
 import Pusher from 'pusher-js'
 import { useSession } from '@/src/lib/auth-client'
-import { SelectNotification } from '@/src/features/notifications/types/notification.types'
 
 const notificationsPromise = fetch('/api/user/notifications').then(res => res.json())
 
@@ -14,13 +13,13 @@ function NotificationCount() {
   const { data } = useSession()
 
   useEffect(() => {
-    const pusher = new Pusher(process.env.NEXT_PUBLIC_KEY!, {
-      cluster: process.env.NEXT_PUBLIC_CLUSTER!
+    const pusher = new Pusher(process.env.NEXT_PUBLIC_PUSHER_KEY!, {
+      cluster: process.env.NEXT_PUBLIC_PUSHER_CLUSTER!
     })
 
-    const id = `notfications-chanel-${data?.user.id}`
-    const chanel = pusher.subscribe(id)
-    chanel.bind('new-notification', () => {
+    const id = `notifications-channel-${data?.user.id}`
+    const channel = pusher.subscribe(id)
+    channel.bind('new-notification', () => {
       setTotalNotifications((prev) => prev+1)
     })
 

@@ -8,7 +8,7 @@ export interface INotificationPublisher {
 class NotificationPusher implements INotificationPublisher {
   async notify(notification: SelectNotification): Promise<void> {
     await pusher.trigger(
-      `notifications-chanel-${notification.userId}`,
+      `notifications-channel-${notification.userId}`,
       `new-notification`,
       notification
     )

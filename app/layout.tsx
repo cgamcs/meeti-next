@@ -23,7 +23,7 @@ export default function RootLayout({
       lang="es"
       className={`${outfit.variable} h-full`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {children}
       
         <Toaster
