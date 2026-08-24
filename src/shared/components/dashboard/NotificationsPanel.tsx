@@ -1,11 +1,22 @@
 import { BellIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
-import { Suspense, use } from 'react'
+import { Suspense, use, useEffect } from 'react'
+import Pusher from 'pusher-js'
+import { useSession } from '@/src/lib/auth-client'
 
 const notificationsPromise = fetch('/api/user/notifications').then(res => res.json())
 
 function NotificationCount() {
   const totalNotifications = use(notificationsPromise)
+  const { data } = useSession()
+
+  useEffect(() => {
+    const pusher = new Pusher(process.env.NEXT_PUBLIC_KEY!, {
+      cluster: process.env.NEXT_PUBLIC_CLUSTER!
+    })
+
+    const id = `notfications-chanel-${data?.user.id}`
+  }, [data])
   
   return (
     <Link
