@@ -1,4 +1,5 @@
 import { InsertNotification, SelectNotification } from "../types/notification.types";
+import { INotificationPublisher, notificationPusher } from "./NotificationPusher";
 import { INotificationRepository, notificationRepository } from "./NotificationRepository";
 
 export interface INotificationService {
@@ -11,10 +12,12 @@ export interface INotificationService {
 class NotificationService implements INotificationService {
   constructor(
     private notificationRepository : INotificationRepository,
+    private notificationPusher : INotificationPublisher
   ){}
 
   async createAndNotify(data: InsertNotification) : Promise<void> {
     const notification = await this.notificationRepository.create(data)
+    await this.notificationPusher.notify(notification)
   }
 
   async getUnreadCount(userId: string) : Promise<number> {
@@ -30,4 +33,4 @@ class NotificationService implements INotificationService {
   }
 }
 
-export const notificationService = new NotificationService(notificationRepository)
+export const notificationService = new NotificationService(notificationRepository, notificationPusher)
