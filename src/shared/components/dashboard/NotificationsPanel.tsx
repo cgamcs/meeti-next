@@ -1,13 +1,16 @@
 import { BellIcon } from '@heroicons/react/24/outline'
 import Link from 'next/link'
-import { Suspense, use, useEffect } from 'react'
+import { Suspense, use, useEffect, useState } from 'react'
 import Pusher from 'pusher-js'
 import { useSession } from '@/src/lib/auth-client'
+import { SelectNotification } from '@/src/features/notifications/types/notification.types'
 
 const notificationsPromise = fetch('/api/user/notifications').then(res => res.json())
 
 function NotificationCount() {
-  const totalNotifications = use(notificationsPromise)
+  const unreadNotifications : number = use(notificationsPromise)
+  const [totalNotifications, setTotalNotifications] = useState(unreadNotifications)
+
   const { data } = useSession()
 
   useEffect(() => {
@@ -16,6 +19,11 @@ function NotificationCount() {
     })
 
     const id = `notfications-chanel-${data?.user.id}`
+    const chanel = pusher.subscribe(id)
+    chanel.bind('new-notification', () => {
+      setTotalNotifications((prev) => prev+1)
+    })
+
   }, [data])
   
   return (
