@@ -23,6 +23,11 @@ function NotificationCount() {
       setTotalNotifications((prev) => prev+1)
     })
 
+    return () => {
+      channel.unbind_all()
+      channel.unsubscribe()
+    }
+
   }, [data])
   
   return (
