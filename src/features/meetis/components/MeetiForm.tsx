@@ -1,4 +1,5 @@
 import { FormInput, FormLabel, FormTextArea, FormToggle } from "@/src/shared/components/forms"
+import CommunityFormField from "./CommunityFormField"
 
 export default function MeetiForm() {
 
@@ -20,6 +21,7 @@ export default function MeetiForm() {
           placeholder="Descripción Meeti"
         />
         
+        <CommunityFormField />
 
         <FormLabel htmlFor="availableSeats">Cupo</FormLabel>
         <FormInput
