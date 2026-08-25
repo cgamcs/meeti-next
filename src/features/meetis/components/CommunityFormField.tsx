@@ -1,13 +1,21 @@
 import { FormLabel } from "@/src/shared/components/forms"
 import { FormSelect } from "@/src/shared/components/forms/FormSelect"
+import { Suspense, use } from "react"
 
-function communityOptions() {
+const communitiesPromise = fetch('/api/user/communities').then(res => res.json())
+
+function CommunityOptions() {
+  const communities = use<{id: string, name: string}[]>(communitiesPromise)
+
   return (
     <>
       <FormLabel>Comunidad Meeti</FormLabel>
 
       <FormSelect>
         <option value="">Selecciona Comunidad</option>
+        {communities.map(community => (
+          <option key={community.id} value={community.id}>{community.name}</option>
+        ))}
 
       </FormSelect>
     </>
@@ -16,6 +24,8 @@ function communityOptions() {
 
 export default function CommunityFormField() {
   return (
-    <div>CommunityFormField</div>
+    <Suspense>
+      <CommunityOptions />
+    </Suspense>
   )
 }
