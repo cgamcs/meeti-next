@@ -3,16 +3,46 @@
 import { Form, FormSubmit } from "@/src/shared/components/forms"
 import MeetiForm from "./MeetiForm"
 import { useSession } from "@/src/lib/auth-client"
+import { MeetiInput, MeetiSchema } from "../schemas/meetiSchema"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { FormProvider, useForm } from "react-hook-form"
+import { z } from "zod"
 
 export default function CreateMeeti() {
+  const methods = useForm<z.input<typeof MeetiSchema>, any, MeetiInput>({
+    resolver: zodResolver(MeetiSchema),
+    mode: 'all',
+    defaultValues: {
+      title: '',
+      details: '',
+      categoryId: '',
+      communityId: '',
+      availableSeats: 0,
+      date: '',
+      time: '',
+      image: '',
+      virtual: false,
+      location: {
+        placeName: '',
+        address: '',
+        city: '',
+        country: '',
+        lat: 25.776311,
+        lng: -80.3121477
+      }
+    }
+  })
+
   const { isPending } = useSession()
   if (isPending) return "Cargando..."
   
   return (
-    <Form>
-      <MeetiForm />
+    <FormProvider {...methods}>
+      <Form>
+        <MeetiForm />
 
-      <FormSubmit value={'Crear Meeti'} />
-    </Form>
+        <FormSubmit value={'Crear Meeti'} />
+      </Form>
+    </FormProvider>
   )
 }
