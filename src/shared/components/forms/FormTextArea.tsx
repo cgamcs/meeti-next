@@ -2,7 +2,7 @@ import { TextareaHTMLAttributes } from "react"
 
 type FormTextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement>
 
-export default function FormLabel(props: FormTextAreaProps) {
+export default function FormTextArea(props: FormTextAreaProps) {
   return (
     <textarea
       {...props}
