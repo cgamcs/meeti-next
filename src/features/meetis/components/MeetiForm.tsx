@@ -1,9 +1,11 @@
 import { FormInput, FormLabel, FormTextArea, FormToggle } from "@/src/shared/components/forms"
 import CommunityFormField from "./CommunityFormField"
 import CategoryFormField from "./CategoryFormField"
+import dynamic from "next/dynamic"
+
+const DynamicLocationPicker = dynamic(() => import('./LocationPicker'), {ssr: false})
 
 export default function MeetiForm() {
-
   return (
     <>
       <fieldset className="space-y-3">
@@ -23,7 +25,7 @@ export default function MeetiForm() {
         />
         
         <CommunityFormField />
-        
+
         <CategoryFormField />
 
         <FormLabel htmlFor="availableSeats">Cupo</FormLabel>
@@ -61,6 +63,7 @@ export default function MeetiForm() {
         <legend className="font-black text-4xl mb-5">
           Ubicación Meeti
         </legend>
+        <DynamicLocationPicker />
 
         <FormLabel id="place_name">Nombre Lugar:</FormLabel>
         <FormInput
