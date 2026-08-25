@@ -9,6 +9,7 @@ const DynamicLocationPicker = dynamic(() => import('./LocationPicker'), {ssr: fa
 
 export default function MeetiForm() {
   const { register, watch, formState: {errors}, setValue } = useFormContext<MeetiInput>()
+  const isVirtual = watch('virtual')
 
   return (
     <>
@@ -70,7 +71,12 @@ export default function MeetiForm() {
         </div>
 
         <FormLabel htmlFor="virtual">¿Evento Virtual?</FormLabel>
-        <FormToggle />
+        <FormToggle
+          checked={isVirtual}
+          onChange={(e) => {
+            setValue('virtual', e.target.checked) 
+          }}
+        />
       </fieldset>
 
       <fieldset className="space-y-3">
