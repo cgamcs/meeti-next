@@ -2,7 +2,7 @@ import { InputHTMLAttributes } from "react"
 
 type FormSubmittProps = InputHTMLAttributes<HTMLInputElement>
 
-export default function FormSubmit(props: FormSubmittProps) {
+export function FormSubmit(props: FormSubmittProps) {
   return (
     <input
       {...props}
