@@ -79,19 +79,22 @@ export default function MeetiForm() {
         />
       </fieldset>
 
-      <fieldset className="space-y-3">
-        <legend className="font-black text-4xl mb-5">
-          Ubicación Meeti
-        </legend>
-        <DynamicLocationPicker />
+      {!isVirtual && (
+        <fieldset className="space-y-3">
+          <legend className="font-black text-4xl mb-5">
+            Ubicación Meeti
+          </legend>
+          <DynamicLocationPicker />
 
-        <FormLabel id="place_name">Nombre Lugar:</FormLabel>
-        <FormInput
-          id="place_name"
-          type="text"
-          placeholder="Nombre Lugar evento"
-        />
-      </fieldset>
+          <FormLabel id="place_name">Nombre Lugar:</FormLabel>
+          <FormInput
+            id="place_name"
+            type="text"
+            placeholder="Nombre Lugar evento"
+          />
+        </fieldset>
+      )}
+
     </>
   )
 }
