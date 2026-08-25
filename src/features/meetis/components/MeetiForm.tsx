@@ -31,7 +31,6 @@ export default function MeetiForm() {
           {...register('details')}
         />
         {errors.details && <FormError>{errors.details.message}</FormError>}
-
         
         <CommunityFormField />
 
