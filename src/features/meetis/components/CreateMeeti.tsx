@@ -7,6 +7,7 @@ import { MeetiInput, MeetiSchema } from "../schemas/meetiSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { FormProvider, useForm } from "react-hook-form"
 import { z } from "zod"
+import { createMeetiAction } from "../actions/meeti-actions"
 
 export default function CreateMeeti() {
   const methods = useForm<z.input<typeof MeetiSchema>, any, MeetiInput>({
@@ -37,7 +38,7 @@ export default function CreateMeeti() {
   if (isPending) return "Cargando..."
 
   const onSubmit = async (data: MeetiInput) => {
-    console.log(data)
+    await createMeetiAction(data)
   }
   
   return (
