@@ -2,6 +2,7 @@
 
 import { requireAuth } from "@/src/lib/auth-server"
 import { MeetiInput, MeetiSchema } from "../schemas/meetiSchema"
+import { meetiService } from "../services/MeetiService"
 
 export async function createMeetiAction(input:MeetiInput) {
   const { session } = await requireAuth()
@@ -19,5 +20,6 @@ export async function createMeetiAction(input:MeetiInput) {
       succes: ''
     }
   }
-  
+
+  await meetiService.createMeeti(data.data, session.user)
 }
