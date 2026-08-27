@@ -16,7 +16,7 @@ class MeetiService {
       throw new Error('No tienes permisos')
     } 
 
-
+    await this.meetyRepository.insert({...data, createdBy: user.id})
   }
 }
 
