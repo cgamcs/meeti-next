@@ -9,7 +9,7 @@ export async function createMeetiAction(input:MeetiInput) {
   if (!session) {
     return {
       error: 'No autenticado',
-      succes: ''
+      success: ''
     }
   }
 
@@ -17,9 +17,14 @@ export async function createMeetiAction(input:MeetiInput) {
   if (!data.success) {
     return {
       error: 'Hubo un error',
-      succes: ''
+      success: ''
     }
   }
 
   await meetiService.createMeeti(data.data, session.user)
+
+  return {
+    error: '',
+    success: 'Meeti creado!'
+  }
 }
