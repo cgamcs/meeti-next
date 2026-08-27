@@ -91,7 +91,11 @@ export default function MeetiForm() {
             id="place_name"
             type="text"
             placeholder="Nombre Lugar evento"
+            {...register('location.placeName')}
           />
+          {'location' in errors && errors.location?.placeName && (
+            <FormError>{errors.location.placeName.message}</FormError>
+          )}
         </fieldset>
       )}
 
