@@ -4,6 +4,7 @@ import CategoryFormField from "./CategoryFormField"
 import dynamic from "next/dynamic"
 import { useFormContext } from "react-hook-form"
 import { MeetiInput } from "../schemas/meetiSchema"
+import UploadImage from "@/src/shared/components/upload/UploadImage"
 
 const DynamicLocationPicker = dynamic(() => import('./LocationPicker'), {ssr: false})
 
@@ -32,6 +33,9 @@ export default function MeetiForm() {
           {...register('details')}
         />
         {errors.details && <FormError>{errors.details.message}</FormError>}
+
+        <FormLabel>Imagen de Meeti</FormLabel>
+        <UploadImage />
         
         <CommunityFormField />
 

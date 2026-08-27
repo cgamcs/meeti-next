@@ -5,9 +5,10 @@ import { useState } from "react"
 import { useFormContext } from "react-hook-form"
 import { CommunityInput } from "@/src/features/communities/schemas/communitySchema"
 import { FormError } from "../forms"
+import { MeetiInput } from "@/src/features/meetis/schemas/meetiSchema"
 
 export default function UploadImage() {
-  const { formState: { errors}, setValue, getValues } = useFormContext<CommunityInput>()
+  const { formState: { errors}, setValue, getValues } = useFormContext<CommunityInput | MeetiInput>()
   const [uploadedImage, setUploadedImage] = useState('')
   const currentImage = getValues('image') ? getValues('image') : null
 
@@ -19,7 +20,7 @@ export default function UploadImage() {
           setUploadedImage(res[0].ufsUrl)
           setValue('image', res[0].ufsUrl, {shouldValidate: true})
         }}
-        className="ut-button:bg-orange-500 hover:ut-button:bg-orange-700"
+        className="ut-button:bg-orange-500 hover:ut-button:bg-orange-700 hover:cursor-pointer"
         appearance={{
           button: "font-medium py-2 block w-full h-auto after:bg-orange-300 after:h-2 after:top-0",
           label: "text-sm text-gray-600 hover:text-gray-600",
