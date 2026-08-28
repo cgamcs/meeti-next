@@ -1,7 +1,10 @@
+import { meetiService } from "@/src/features/meetis/services/MeetiService"
+import { requireAuth } from "@/src/lib/auth-server"
 import Heading from "@/src/shared/components/typography/Heading"
 import { generatePageTitle } from "@/src/shared/utils/metadata"
 import { Metadata } from "next"
 import Link from "next/link"
+import { redirect } from "next/navigation"
 
 const title = "Administra tus Meetis"
 
@@ -9,7 +12,12 @@ export const metadata : Metadata = {
   title: generatePageTitle(title)
 }
 
-export default function MeetisPage() {
+export default async function MeetisPage() {
+  const { session } = await requireAuth()
+  if (!session) redirect('/auth/login')
+
+    const meetis = await meetiService.getUpcomingMeetisByUser(session.user)
+
   return (
     <>
       <Heading>{title}</Heading>

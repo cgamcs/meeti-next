@@ -6,7 +6,7 @@ import { IMeetiRepository, meetiRepository } from "./MeetiRepository";
 
 class MeetiService {
   constructor (
-    private meetyRepository : IMeetiRepository,
+    private meetiRepository : IMeetiRepository,
     private communityRepository : ICommunityRepository
   ){}
 
@@ -16,7 +16,12 @@ class MeetiService {
       throw new Error('No tienes permisos')
     } 
 
-    await this.meetyRepository.insert({...data, createdBy: user.id})
+    await this.meetiRepository.insert({...data, createdBy: user.id})
+  }
+
+  async getUpcomingMeetisByUser(user: User) {
+    const upcomingMeetis = await this.meetiRepository.findUpcomingByUserId(user.id)
+    console.log(upcomingMeetis)
   }
 }
 
