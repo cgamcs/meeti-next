@@ -25,6 +25,7 @@ class MeetiService {
     const enriched = await Promise.all(upcomingMeetis.map(async (meeti) => {
       return {
         data: meeti,
+        attendanceCount: 0,
         context: {
           isAdmin: MeetiPolicy.isAdmin(user, meeti)
         },
