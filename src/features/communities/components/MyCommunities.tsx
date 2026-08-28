@@ -13,7 +13,7 @@ export default async function MyCommunities() {
   return (
     <>
       {communities.length ? (
-        <ul role='list' className='mt-10 border border-gray-200 shadow-md rounded-xl p-10 divide-y divide-gray-100'>
+        <ul role='list' className='mt-10 border border-gray-200/80 shadow-md rounded-xl p-10 divide-y divide-gray-100'>
           {communities.map(community => (
             <CommunityItem
               key={community.data.id}

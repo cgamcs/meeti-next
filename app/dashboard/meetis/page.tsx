@@ -1,3 +1,4 @@
+import MeetiDropdownMenu from "@/src/features/meetis/components/MeetiDropdownMenu"
 import { meetiService } from "@/src/features/meetis/services/MeetiService"
 import { requireAuth } from "@/src/lib/auth-server"
 import Heading from "@/src/shared/components/typography/Heading"
@@ -31,7 +32,7 @@ export default async function MeetisPage() {
       >Crear Meeti</Link>
 
       {meetis.length ? (
-        <ul role="list" className="divide-y divide-gray-100 dark:divide-white/5 mt-10 shadow-lg p-10">
+        <ul role="list" className="mt-10 border border-gray-200/80 shadow-md rounded-xl p-10 divide-y divide-gray-100">
           {meetis.map(meeti => {
             const { id, title, image, date, time } = meeti.data
 
@@ -58,7 +59,7 @@ export default async function MeetisPage() {
                   </div>
                 </div>
                 <div className="flex shrink-0 items-center gap-x-6">
-
+                  {meeti.context.isAdmin && <MeetiDropdownMenu meeti={meeti.data} />}
                 </div>
               </li>
             )
