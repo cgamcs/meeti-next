@@ -1,6 +1,7 @@
 import { User } from "../../auth/types";
 import { CommunityPolicy } from "../../communities/policies/CommunityPolicy";
 import { communityRepository, ICommunityRepository } from "../../communities/services/CommunityRepository";
+import { MeetiPolicy } from "../policy/MeetiPolicy";
 import { MeetiInput } from "../schemas/meetiSchema";
 import { IMeetiRepository, meetiRepository } from "./MeetiRepository";
 
@@ -21,7 +22,21 @@ class MeetiService {
 
   async getUpcomingMeetisByUser(user: User) {
     const upcomingMeetis = await this.meetiRepository.findUpcomingByUserId(user.id)
-    console.log(upcomingMeetis)
+    const enriched = await Promise.all(upcomingMeetis.map(async (meeti) => {
+      return {
+        data: meeti,
+        context: {
+          isAdmin: MeetiPolicy.isAdmin(user, meeti)
+        },
+        permissions: {
+          canViewAttendes: MeetiPolicy.canViewAttendes(user, meeti),
+          canEdit: MeetiPolicy.canEdit(user, meeti),
+          canDelete: MeetiPolicy.canDelete(user, meeti)
+        }
+      }
+    }))
+
+    return enriched
   }
 }
 
