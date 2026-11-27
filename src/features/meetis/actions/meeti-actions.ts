@@ -28,3 +28,23 @@ export async function createMeetiAction(input:MeetiInput) {
     success: 'Meeti creado!'
   }
 }
+
+export async function editMeetiAction(input: MeetiInput, meetiId: string) {
+  const { session } = await requireAuth()
+  if (!session) {
+    return {
+      error: 'No autenticado',
+      success: ''
+    }
+  }
+
+  const data = MeetiSchema.safeParse(input)
+  if (!data.success) {
+    return {
+      error: 'Hubo un error',
+      success: ''
+    }
+  }
+
+  await meetiService.updateMeeti(meetiId, data.data, session.user)
+}
