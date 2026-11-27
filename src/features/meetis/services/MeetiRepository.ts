@@ -1,11 +1,12 @@
 import { db } from "@/src/db"
 import { eq } from "drizzle-orm"
-import { InsertMeeti, SelectMeeti } from "../types/meeti.types"
+import { InsertMeeti, SelectMeeti, InsertMeetiLocation } from "../types/meeti.types"
 import { meeti, meetiLocations } from "@/src/db/schema"
 import { format } from "date-fns"
 
 export interface IMeetiRepository {
   insert(data: InsertMeeti) : Promise<void>
+  insertLocation(data: InsertMeetiLocation) : Promise<void>
   findUpcomingByUserId(userId: string) : Promise<SelectMeeti[]>
   findById(id: string) : Promise<SelectMeeti | null>
   update(data: InsertMeeti, meetiId: string) : Promise<void>
@@ -16,11 +17,12 @@ class MeetiRepository implements IMeetiRepository {
     const [insertedMeeti] = await db.insert(meeti).values(data).returning()
 
     if(!insertedMeeti.virtual && data.location) {
-      await db.insert(meetiLocations).values({
-        meetiId: insertedMeeti.id,
-        ...data.location
-      })
+      await this.insertLocation({ meetiId: insertedMeeti.id, ...data.location })
     }
+  }
+
+  async insertLocation(data: InsertMeetiLocation): Promise<void> {
+    await db.insert(meetiLocations).values(data)
   }
 
   async findUpcomingByUserId(userId: string): Promise<SelectMeeti[]> {
@@ -58,7 +60,17 @@ class MeetiRepository implements IMeetiRepository {
     
     // Actualizar ubicación si el meeti no es virtual
     if (!updatedMeeti.virtual && data.location) {
-      await db.update(meetiLocations).set(data.location).where(eq(meetiLocations.meetiId, updatedMeeti.id))
+      const locationExists = await db.query.meetiLocations.findFirst({
+        where: {
+          meetiId: updatedMeeti.id
+        }
+      })
+
+      if (locationExists) {
+        await db.update(meetiLocations).set(data.location).where(eq(meetiLocations.meetiId, updatedMeeti.id))
+      } else {
+        await this.insertLocation({ meetiId: updatedMeeti.id, ...data.location })
+      }
     }
   }
 }

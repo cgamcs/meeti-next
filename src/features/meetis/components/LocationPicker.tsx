@@ -24,8 +24,8 @@ const markerIcon = new Icon({
 
 export default function LocationPicker() {
   const { register, getValues, setValue, formState: { errors }, clearErrors } = useFormContext<MeetiInput>()
-  const lat = getValues('location.lat')
-  const lng = getValues('location.lng')
+  const lat = getValues('location.lat') ?? 25.776311
+  const lng = getValues('location.lng') ?? -80.3121477
 
   const [coordinates, setCoordinates] = useState<LatLngTuple>([lat, lng]);
 
