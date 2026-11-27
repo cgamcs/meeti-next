@@ -9,6 +9,7 @@ export interface IMeetiRepository {
   insertLocation(data: InsertMeetiLocation) : Promise<void>
   findUpcomingByUserId(userId: string) : Promise<SelectMeeti[]>
   findById(id: string) : Promise<SelectMeeti | null>
+  findFullById(id: string) : Promise<any>
   update(data: InsertMeeti, meetiId: string) : Promise<void>
 }
 
@@ -53,6 +54,19 @@ class MeetiRepository implements IMeetiRepository {
     })
 
     return result ?? null
+  }
+
+  async findFullById(id: string): Promise<any> {
+    const result = await db.query.meeti.findFirst({
+      where: {
+        id
+      },
+      with: {
+        location: true
+      }
+    })
+
+    return result
   }
 
   async update(data: InsertMeeti, meetiId: string) : Promise<void> {

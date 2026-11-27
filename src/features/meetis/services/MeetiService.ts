@@ -62,6 +62,10 @@ class MeetiService {
     }
   }
 
+  async getMeetiWithDetails(meetiId: string, user?: User) {
+    const meeti = await this.meetiRepository.findFullById(meetiId)
+  }
+
   async updateMeeti(meetiId: string, data: MeetiInput, user: User) {
     const community = await this.communityRepository.findById(data.communityId)
     if(!community || !CommunityPolicy.isAdmin(user, community)) {
