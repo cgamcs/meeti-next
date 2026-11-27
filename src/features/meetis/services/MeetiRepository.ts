@@ -42,6 +42,9 @@ class MeetiRepository implements IMeetiRepository {
     const result = await db.query.meeti.findFirst({
       where: {
         id
+      },
+      with: {
+        location: true
       }
     })
 
