@@ -1,4 +1,5 @@
 import { db } from "@/src/db"
+import { eq } from "drizzle-orm"
 import { InsertMeeti, SelectMeeti } from "../types/meeti.types"
 import { meeti, meetiLocations } from "@/src/db/schema"
 import { format } from "date-fns"
@@ -7,7 +8,7 @@ export interface IMeetiRepository {
   insert(data: InsertMeeti) : Promise<void>
   findUpcomingByUserId(userId: string) : Promise<SelectMeeti[]>
   findById(id: string) : Promise<SelectMeeti | null>
-  update(data: InsertMeeti) : Promise<void>
+  update(data: InsertMeeti, meetiId: string) : Promise<void>
 }
 
 class MeetiRepository implements IMeetiRepository {
@@ -52,8 +53,13 @@ class MeetiRepository implements IMeetiRepository {
     return result ?? null
   }
 
-  async update(data: InsertMeeti) : Promise<void> {
-
+  async update(data: InsertMeeti, meetiId: string) : Promise<void> {
+    const [updatedMeeti] = await db.update(meeti).set(data).where(eq(meeti.id, meetiId)).returning()
+    
+    // Actualizar ubicación si el meeti no es virtual
+    if (!updatedMeeti.virtual && data.location) {
+      await db.update(meetiLocations).set(data.location).where(eq(meetiLocations.meetiId, updatedMeeti.id))
+    }
   }
 }
 

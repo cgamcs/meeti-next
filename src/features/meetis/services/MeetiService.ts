@@ -71,7 +71,7 @@ class MeetiService {
     const meeti = await this.getMeetiWithPermissions(meetiId, user)
     if (!meeti.permissions.canEdit) throw new Error('No tienes permisos para editar')
 
-    await this.meetiRepository.update({...data, createdBy: user.id})
+    await this.meetiRepository.update({...data, createdBy: user.id}, meeti.data.id)
   }
 }
 
