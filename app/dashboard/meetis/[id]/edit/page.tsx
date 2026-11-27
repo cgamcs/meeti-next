@@ -1,6 +1,7 @@
 import { requireAuth } from "@/src/lib/auth-server"
 import { meetiService } from "@/src/features/meetis/services/MeetiService";
 import Heading from "@/src/shared/components/typography/Heading";
+import EditMeeti from "@/src/features/meetis/components/EditMeeti";
 import { redirect } from "next/navigation"
 import { Metadata } from "next"
 import Link from "next/link"
@@ -29,6 +30,8 @@ export default async function EditMeetiPage(props: PageProps<'/dashboard/meetis/
         href="/dashboard/meetis" 
         className="mt-5 block lg:inline-block text-center bg-orange-500 hover:bg-orange-600 transition-colors text-xs lg:text-lg text-white py-2 px-8 rounded-lg font-bold"
       >Volver a mis Meetis</Link>
+
+      <EditMeeti meeti={meeti.data}/>
     </>
   )
 }
