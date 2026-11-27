@@ -45,6 +45,22 @@ class MeetiService {
     if (!meeti) throw new Error('Meeti no encontrado')
     return meeti
   }
+
+  async getMeetiWithPermissions(meetiId: string, user: User) {
+    const meeti = await this.getMeetiById(meetiId)
+
+    return {
+      data: meeti,
+      context: {
+        isAdmin: MeetiPolicy.isAdmin(user, meeti)
+      },
+      permissions: {
+        canViewAttendes: MeetiPolicy.canViewAttendes(user, meeti),
+        canEdit: MeetiPolicy.canEdit(user, meeti),
+        canDelete: MeetiPolicy.canDelete(user, meeti)
+      }
+    }
+  }
 }
 
 export const meetiService = new MeetiService(meetiRepository, communityRepository)
