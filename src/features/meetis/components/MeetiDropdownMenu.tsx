@@ -2,6 +2,7 @@
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
 import { EllipsisVerticalIcon } from "@heroicons/react/24/outline";
 import { SelectMeeti } from "../types/meeti.types";
+import Link from "next/link";
 
 type Props = {
   meeti: SelectMeeti
@@ -36,11 +37,11 @@ export default function MeetiDropdownMenu({ meeti }: Props) {
           </a>
         </MenuItem>
         <MenuItem>
-          <a
+          <Link href={`/dashboard/meetis/${meeti.id}/edit`}
             className="block px-3 py-1 text-sm/6 text-gray-900 data-focus:bg-gray-50 data-focus:outline-hidden cursor-pointer"
           >
             Editar <span className="sr-only">, {meeti.title}</span>
-          </a>
+          </Link>
         </MenuItem>
         <MenuItem>
           <button
