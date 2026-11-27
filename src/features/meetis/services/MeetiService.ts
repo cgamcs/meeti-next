@@ -39,6 +39,12 @@ class MeetiService {
 
     return enriched
   }
+
+  async getMeetiById(meetiId: string) {
+    const meeti = await this.meetiRepository.findById(meetiId)
+    if (!meeti) throw new Error('Meeti no encontrado')
+    return meeti
+  }
 }
 
 export const meetiService = new MeetiService(meetiRepository, communityRepository)
