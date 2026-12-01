@@ -31,7 +31,10 @@ export async function generateMetadata({params} : PageProps<'/meetis/[id]'>) : P
   }
 }
 
-export default async function MeetiPage() {
+export default async function MeetiPage(props: PageProps<'/meetis/[id]'>) {
+  const { id } = await props.params
+  await meetiService.getMeetiWithDetails(id)
+  
   return (
     <>
       <h1>Meeti 1</h1>

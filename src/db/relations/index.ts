@@ -40,6 +40,11 @@ export const relations = defineRelations(schema, (r) => ({
     location: r.one.meetiLocations({
       from: r.meeti.id,
       to: r.meetiLocations.meetiId
+    }),
+    category: r.one.category({
+      from: r.meeti.categoryId,
+      to: r.category.id,
+      optional: false
     })
   }
 }))

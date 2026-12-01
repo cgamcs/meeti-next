@@ -62,7 +62,8 @@ class MeetiRepository implements IMeetiRepository {
         id
       },
       with: {
-        location: true
+        location: true,
+        category: true
       }
     })
 
